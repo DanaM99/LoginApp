@@ -17,10 +17,13 @@
         android:contentDescription="Logo de la aplicación" />
 
     <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:text="Bienvenida"
         android:textSize="26sp"
         android:textStyle="bold"
-        android:textColor="#2E7D32" android:layout_gravity="center"
+        android:textColor="#2E7D32"
+        android:layout_gravity="center"
         android:layout_marginBottom="24dp"/>
 
     <com.google.android.material.textfield.TextInputLayout

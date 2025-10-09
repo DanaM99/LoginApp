@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:gravity="center"
     android:layout_width="match_parent"
@@ -9,18 +10,20 @@
 
     <TextView
         android:id="@+id/tvWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:text="Bienvenida!"
         android:textSize="22sp"
         android:textColor="#2E7D32"
         android:layout_marginBottom="20dp"
-        android:textStyle="bold"/>
+        android:textStyle="bold" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLogout"
-        android:text="Cerrar sesión"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:backgroundTint="#F48FB1"
-        android:textColor="#FFFFFF"/>
+        android:text="Cerrar sesión"
+        android:textColor="#FFFFFF"
+        app:cornerRadius="12dp"
+        app:backgroundTint="#F48FB1" />
 </LinearLayout>
-

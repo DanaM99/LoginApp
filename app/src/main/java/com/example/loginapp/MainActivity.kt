@@ -1,5 +1,6 @@
 package com.example.loginapp
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -14,12 +15,24 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class MainActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // ✅ Verificar si ya hay un token guardado (usuario logueado)
+        val sharedPref = getSharedPreferences("MyAppPrefs", MODE_PRIVATE)
+        val token = sharedPref.getString("TOKEN", null)
+        if (token != null) {
+            // Si ya hay token, ir directamente al HomeActivity
+            startActivity(Intent(this, HomeActivity::class.java))
+            finish()
+            return
+        }
+
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        // 🔹 Esto es solo para mantener el diseño que Android Studio crea por defecto
+        // 🔹 Esto es solo para mantener el diseño por defecto de Android Studio
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -39,17 +52,18 @@ class MainActivity : AppCompatActivity() {
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
                 if (response.isSuccessful) {
                     val loginResponse = response.body()
-                    Toast.makeText(
-                        this@MainActivity,
-                        "✅ Token: ${loginResponse?.token}",
-                        Toast.LENGTH_LONG
-                    ).show()
+
+                    // Guardar token
+                    with(sharedPref.edit()) {
+                        putString("TOKEN", loginResponse?.token)
+                        apply()
+                    }
+
+                    // Navegar al Home
+                    startActivity(Intent(this@MainActivity, HomeActivity::class.java))
+                    finish()
                 } else {
-                    Toast.makeText(
-                        this@MainActivity,
-                        "❌ Error: ${response.code()} - ${response.message()}",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    Toast.makeText(this@MainActivity, "Error en login", Toast.LENGTH_SHORT).show()
                 }
             }
 
